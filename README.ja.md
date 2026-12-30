@@ -52,6 +52,8 @@ async def search(query: str, cursor: str | None = None) -> Page[User]:
 
 ## クライアントと移行
 
+`Page[User].model_json_schema()` は既定でクライアントに返す JSON の形式を示します。出力用の別名とフィールドシリアライザーの戻り型も反映します。入力の形式を確認するときは `Page[User].model_json_schema(mode="validation")` を使ってください。
+
 [公式 SDK の FastMCP](https://py.sdk.modelcontextprotocol.io/v1/) は、明示した `Page[User]` をもとに `tools/list` で `outputSchema` を公開します。検索結果の続きは同じ検索引数と直前の `structuredContent.next_cursor` を `tools/call` に渡して取得します。毎回 `items` を順に追加し、`has_more` が false、`next_cursor` が null なら終了です。ツール一覧そのものを取得するカーソルとは別です。[MCP 仕様](https://modelcontextprotocol.io/specification/latest/server/tools) と [stdio での実例](https://github.com/dopasum/mcp-autopage/blob/main/examples/benchmark.py) も参照してください。
 
 従来の `async def search(query: str) -> list[User]` を上の例に変えると戻り値の形が変わります。移行期間中は `search_paged` など別名で併設し、クライアントをループに対応させてから旧版を廃止してください。ネストしたモデル、任意項目、日時も型付きのまま扱えます。

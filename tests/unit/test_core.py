@@ -142,3 +142,12 @@ def test_bad_scope_and_cache():
         Pager(Row, max_cursors=0)
     with pytest.raises(ValueError):
         Pager(Row, ttl_seconds=float("nan"))
+
+
+def test_input_schema_can_still_be_requested_explicitly():
+    record = Page[Row]
+    output = record.model_json_schema()["$defs"]["Row"]["properties"]
+    assert "longer_label" in output and "note" not in output
+    for options in ({"mode": "validation"}, {"by_alias": False}):
+        properties = record.model_json_schema(**options)["$defs"]["Row"]["properties"]
+        assert "note" in properties and "longer_label" not in properties

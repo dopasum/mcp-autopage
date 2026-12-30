@@ -139,3 +139,17 @@ async def test_sdk_exact_boundaries_nested_null_dates_and_escaped_text():
             args["budget"] -= 1
             failed = await client.call_tool("nested", args)
             assert failed.isError and error in failed.content[0].text
+
+
+async def test_schema_uses_the_serialized_shape_for_nested_records():
+    async with connect() as client:
+        schemas = {t.name: t.outputSchema for t in (await client.list_tools()).tools}
+        for name in ("measurements", "cached_measurements"):
+            schema = schemas[name]
+            response = await client.call_tool(name, {})
+            assert not response.isError, response.content
+            page = response.structuredContent
+            assert page["items"] == [{"measurement": {"recordId": 7, "value": "42 mm"}}]
+            assert json.loads(response.content[0].text) == page
+            jsonschema.validate(page, schema)
+            assert "internal" not in schema["$defs"]["Measurement"]["properties"]

@@ -8,10 +8,16 @@ from dataclasses import dataclass
 from math import isfinite
 from secrets import token_urlsafe
 from time import monotonic
-from typing import Generic, TypeAlias, TypeVar, cast
+from typing import Generic, Literal, TypeAlias, TypeVar, cast
 
 from mcp.types import CallToolResult, TextContent
 from pydantic import BaseModel
+from pydantic.json_schema import (
+    DEFAULT_REF_TEMPLATE,
+    GenerateJsonSchema,
+    JsonSchemaMode,
+    JsonSchemaValue,
+)
 from pydantic_core import to_json
 
 T = TypeVar("T", bound=BaseModel)
@@ -25,6 +31,27 @@ class Page(BaseModel, Generic[T]):
     items: list[T]
     next_cursor: str | None
     has_more: bool
+
+    @classmethod
+    def model_json_schema(
+        cls,
+        by_alias: bool | None = True,
+        ref_template: str = DEFAULT_REF_TEMPLATE,
+        schema_generator: type[GenerateJsonSchema] = GenerateJsonSchema,
+        mode: JsonSchemaMode = "serialization",
+        *,
+        union_format: Literal["any_of", "primitive_type_array"] = "any_of",
+    ) -> JsonSchemaValue:
+        """Describe serialized records by default, as required by tool outputs."""
+        # FastMCP requests the default schema but serializes with by_alias=True.
+        # Propagate the mode to nested models, including custom field serializers.
+        return super().model_json_schema(
+            by_alias=True if by_alias is None else by_alias,
+            ref_template=ref_template,
+            schema_generator=schema_generator,
+            mode=mode,
+            union_format=union_format,
+        )
 
 
 @dataclass(frozen=True, slots=True)

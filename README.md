@@ -54,6 +54,10 @@ Run the `python examples/...` commands below from the project root of the extrac
 
 ## Reading a page
 
+By default, `Page[User].model_json_schema()` describes the JSON sent to clients,
+including serialization aliases and the declared return types of field serializers.
+Use `Page[User].model_json_schema(mode="validation")` to inspect the input schema.
+
 The [official Python SDK's FastMCP](https://py.sdk.modelcontextprotocol.io/v1/) uses the explicit
 `Page[User]` annotation to advertise `outputSchema` in `tools/list`. Call `search` with the same
 query and the last `structuredContent.next_cursor` on each `tools/call`. Append `items` in order.

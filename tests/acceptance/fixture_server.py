@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from mcp.server.fastmcp import FastMCP
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_serializer
 
 from mcp_autopage import Page, Pager, Scope, paginate
 
@@ -24,6 +24,37 @@ def records(query: str) -> list[Record]:
 server = FastMCP("Acceptance server", log_level="WARNING")
 pager = Pager(Record)
 calls = 0
+
+
+class Measurement(BaseModel):
+    id: int = Field(serialization_alias="recordId")
+    value: int
+    internal: str = Field(exclude=True)
+
+    @field_serializer("value")
+    def with_unit(self, value: int) -> str:
+        return f"{value} mm"
+
+
+class Sample(BaseModel):
+    measurement: Measurement
+
+
+def sample() -> Sample:
+    return Sample(measurement=Measurement(id=7, value=42, internal="omitted"))
+
+
+@server.tool()
+async def measurements() -> Page[Sample]:
+    return await Pager(Sample).page(
+        source=[sample()], scope=Scope("alice", "measurements", "")
+    )
+
+
+@server.tool()
+@paginate(Pager(Sample), scope=lambda: Scope("alice", "cached_measurements", ""))
+async def cached_measurements() -> list[Sample]:
+    return [sample()]
 
 
 class Note(BaseModel):
