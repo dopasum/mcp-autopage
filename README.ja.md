@@ -4,17 +4,19 @@
 
 FastMCP の検索結果を、指定したバイト数に収まる件数ずつ返します。Pydantic モデルの型と取得順を保ち、続きは `next_cursor` で取得できます。
 
-GitHub から直接インストールする場合は、次のコマンドを使います。
+## インストール
+
+```sh
+python -m pip install mcp-autopage
+```
+
+開発版は [GitHub](https://github.com/dopasum/mcp-autopage) から直接インストールできます。
 
 ```sh
 python -m pip install https://github.com/dopasum/mcp-autopage/archive/refs/heads/main.zip
 ```
 
-PyPI での初回公開後は次のコマンドでインストールできます。
-
-```sh
-python -m pip install mcp-autopage
-```
+## 使い方
 
 [実行例](https://github.com/dopasum/mcp-autopage/blob/main/examples/quickstart.py) は4人の一覧とデモ用の固定利用者を使います。
 

@@ -5,17 +5,19 @@
 Return as many complete Pydantic records as fit in one FastMCP result. A client follows
 `next_cursor` to read the rest in order.
 
-To install directly from GitHub, run the following command.
+## Installation
+
+```sh
+python -m pip install mcp-autopage
+```
+
+The development version is available from [GitHub](https://github.com/dopasum/mcp-autopage).
 
 ```sh
 python -m pip install https://github.com/dopasum/mcp-autopage/archive/refs/heads/main.zip
 ```
 
-Once the first release is available on PyPI, install with the following command.
-
-```sh
-python -m pip install mcp-autopage
-```
+## Usage
 
 The example below uses a four-row directory and a single demo identity.
 [Run the full tool](https://github.com/dopasum/mcp-autopage/blob/main/examples/quickstart.py) or see the [stdio client and server](https://github.com/dopasum/mcp-autopage/blob/main/examples/benchmark.py).
