@@ -19,3 +19,11 @@ Keep public signatures typed and document behavior changes in both READMEs and t
 Include a regression test for fixes. Use synthetic fixtures, no live accounts or tokens.
 Run the examples against an installed wheel before release. Refresh `uv.lock` with
 `uv lock` if you change dependencies. CI checks Python 3.11 and 3.15 and never publishes.
+
+## Manual releases
+
+The separate [publish workflow](.github/workflows/publish.yml) runs only on manual dispatch
+from `main`. Leave the upload option unchecked to build and test without publishing.
+For a release, verify the project version and changelog and enable the upload option.
+The publish job uses the `pypi` environment and [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/).
+Do not commit or share an API token.

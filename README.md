@@ -1,18 +1,24 @@
 # MCP AutoPage
 
-[日本語](README.ja.md) · Python 3.11+ · MIT
+[日本語](https://github.com/dopasum/mcp-autopage/blob/main/README.ja.md) · Python 3.11+ · MIT
 
 Return as many complete Pydantic records as fit in one FastMCP result. A client follows
-`next_cursor` to read the rest in order. Install from this project's root in a fresh environment.
+`next_cursor` to read the rest in order.
+
+To install directly from GitHub, run the following command.
 
 ```sh
-python -m pip install .
-python examples/quickstart.py
-python examples/benchmark.py
+python -m pip install https://github.com/dopasum/mcp-autopage/archive/refs/heads/main.zip
+```
+
+Once the first release is available on PyPI, install with the following command.
+
+```sh
+python -m pip install mcp-autopage
 ```
 
 The example below uses a four-row directory and a single demo identity.
-[Run the full tool](examples/quickstart.py) or see the [stdio client and server](examples/benchmark.py).
+[Run the full tool](https://github.com/dopasum/mcp-autopage/blob/main/examples/quickstart.py) or see the [stdio client and server](https://github.com/dopasum/mcp-autopage/blob/main/examples/benchmark.py).
 
 ```python
 from mcp.server.fastmcp import FastMCP
@@ -41,6 +47,8 @@ async def search(query: str, cursor: str | None = None) -> Page[User]:
         max_bytes=16_384,
     )
 ```
+
+Run the `python examples/...` commands below from the project root of the extracted [source ZIP](https://github.com/dopasum/mcp-autopage/archive/refs/heads/main.zip).
 
 ## Reading a page
 
@@ -131,4 +139,4 @@ nonbinding byte cap and uses the same result format.
 | 日本語 | 12 | 16,377 | 48,177 | 4/4 |
 | 🍎🥝🍊 | 23 | 16,257 | 62,817 | 4/4 |
 
-All three returned 200 records in order. See [development and checks](CONTRIBUTING.md).
+All three returned 200 records in order. See [development and checks](https://github.com/dopasum/mcp-autopage/blob/main/CONTRIBUTING.md).

@@ -19,6 +19,11 @@ classifiers = [
 ]
 dependencies = ["mcp==1.30.0", "pydantic>=2.12,<3", "pydantic-core>=2.41,<3"]
 
+[project.urls]
+Repository = "https://github.com/dopasum/mcp-autopage"
+Issues = "https://github.com/dopasum/mcp-autopage/issues"
+Changelog = "https://github.com/dopasum/mcp-autopage/blob/main/CHANGELOG.md"
+
 [dependency-groups]
 dev = [
   "build>=1.2", "twine>=6", "ruff>=0.14", "mypy>=1.18", "pytest>=8.3",
