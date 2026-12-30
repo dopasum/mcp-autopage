@@ -1,0 +1,37 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.15"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install uv==0.14.0
+      - run: uv sync --locked --python "$(command -v python)"
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync python -m build
+      - run: uv run --no-sync twine check --strict dist/*
+      - name: Exercise the installed wheel outside the checkout
+        run: |
+          python -m venv "$RUNNER_TEMP/smoke"
+          source "$RUNNER_TEMP/smoke/bin/activate"
+          python -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -c "import mcp_autopage"
+          python "$GITHUB_WORKSPACE/examples/quickstart.py"
+          python "$GITHUB_WORKSPACE/examples/benchmark.py"
+          python "$GITHUB_WORKSPACE/examples/sqlite_demo.py"
